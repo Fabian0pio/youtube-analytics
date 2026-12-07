@@ -1,7 +1,7 @@
 from src.extract import get_channel_info, get_video_ids, get_video_details
 from src.load import init_db, save_channel, save_videos
 
-DEFAULT_CHANNELS = ["@NatanZgorzykLive", "@Graf", "@lequlol"]
+DEFAULT_CHANNELS = ["@NatanZgorzyk", "@Graf", "@lequlol"]
 
 
 def run_pipeline(handles: list[str] | None = None, limit: int = 50) -> list[str]:
