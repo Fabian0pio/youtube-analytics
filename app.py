@@ -1,4 +1,5 @@
-import sqlite3
+import os
+import shutil
 import pandas as pd
 import plotly.express as px
 import streamlit as st
@@ -16,8 +17,13 @@ st.set_page_config(
 
 
 def load_data(channel_ids: list[str] | None = None) -> tuple[pd.DataFrame, pd.DataFrame]:
+    if (not os.path.exists(DB_PATH) or os.path.getsize(DB_PATH) < 20000) and os.path.exists("data/sample.db"):
+        os.makedirs("data", exist_ok=True)
+        shutil.copy("data/sample.db", DB_PATH)
+
     conn = init_db()
     if channel_ids:
+
         placeholders = ",".join("?" for _ in channel_ids)
         channels_df = pd.read_sql_query(
             f"SELECT * FROM channels WHERE channel_id IN ({placeholders})",
